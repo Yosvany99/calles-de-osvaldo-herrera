@@ -64,8 +64,23 @@ canvas#view{display:block;width:100vw;height:100vh}
 #overlay .phone svg{width:100%;height:100%;display:block}
 #overlay .phone code{color:var(--accent);font-size:14px}
 #loading{font-size:18px;margin-top:10px;color:#ccc}
-#bigmap{position:fixed;inset:0;background:#000d;display:none;z-index:5;align-items:center;justify-content:center}
-#bigmap canvas{max-width:96vw;max-height:94vh;border:3px solid #fff}
+#bigmap{position:fixed;inset:0;background:#101d27;display:none;z-index:20;align-items:stretch;color:white}
+#bm{width:0;flex:1;cursor:crosshair;touch-action:none}
+#planner{width:230px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:auto;background:#101d27;border-right:1px solid #ffffff25}
+#planner strong{font:28px Bangers,sans-serif;letter-spacing:1px;color:#ffcf47}
+#planner small{color:#c3d1db;font-size:14px}
+#planner button,#planner select{font-weight:700;font-family:inherit;font-size:16px;border:1px solid #ffffff32;background:#213544;color:white;border-radius:8px;cursor:pointer;padding:10px;min-height:42px}
+#planner button:hover{background:#315168}
+#planner #back{background:#54f4d0;color:#10242e;font-weight:bold}
+#planner div{display:flex;gap:6px}#planner div button{flex:1}
+#trip{color:#54f4d0;font-weight:bold;line-height:1.4}
+#planner footer{margin-top:auto;color:#aabdca;font-size:12px}
+#guide{left:20px;bottom:250px;max-width:260px;white-space:pre-line;color:#fff;background:#101d27ed;border-left:4px solid #54f4d0;border-radius:6px;padding:9px 14px;font:bold 16px/1.4 Arial;text-shadow:none}
+#guide:empty,#speed:empty{display:none}
+#speed{font:bold 24px/1.3 monospace;color:#54f4d0}
+body.touch #guide{left:68px;top:calc(136px + env(safe-area-inset-top));bottom:auto;font-size:12px;padding:5px 8px;max-width:185px}
+body.touch #speed{font-size:16px}
+@media(max-height:520px),(max-width:740px){#planner{width:175px;padding:8px 10px 8px max(10px,env(safe-area-inset-left));gap:5px}#planner strong{font-size:20px}#planner button,#planner select{font-size:14px;padding:5px;min-height:34px}#planner small,#trip{font-size:12px}}
 /* ---------- phones (landscape only): floating joystick, thumb-arc buttons, compact HUD ---------- */
 #touch{position:fixed;inset:0;z-index:3;display:none;pointer-events:none;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 #touch.on{display:block}
@@ -121,7 +136,7 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
 @media (orientation:portrait){body.touch #rotate{display:flex}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:4}
 </style>
-  <script type="module" crossorigin src="./assets/index-zQgvGN7g.js"></script>
+  <script type="module" crossorigin src="./index-CgKmtX7x.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -133,12 +148,12 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
   <div id="stars"></div>
 </div>
 <canvas class="hud" id="mm" width="210" height="210"></canvas>
-<div class="hud" id="loc"><div id="veh"></div><div id="street"></div><div id="zone"></div></div>
+<div class="hud" id="loc"><div id="speed"></div><div id="veh"></div><div id="street"></div><div id="zone"></div></div>
 <div class="hud" id="mission"><div id="mtext"></div><div id="mtimer"></div></div>
 <div class="hud" id="big"></div>
 <div class="hud" id="sub"></div>
 <div class="hud" id="cross"></div>
-<div class="hud" id="hint">H: ayuda · M: mapa</div>
+<div class="hud" id="hint">H · Ayuda &nbsp; M · Mapa y GPS</div>
 <div id="fade"></div>
 <div id="touch">
   <div id="look"></div>
@@ -154,7 +169,20 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
   </div>
 </div>
 <div id="rotate"><div class="ph"></div><b>Gira el móvil</b><span>Calles de Osvaldo Herrera se juega en horizontal</span></div>
-<div id="bigmap"><canvas id="bm" width="1400" height="1400"></canvas></div>
+<div class="hud" id="guide"></div>
+<div id="bigmap" role="dialog" aria-label="Mapa de Santa Clara">
+  <aside id="planner">
+    <strong>Santa Clara</strong>
+    <small>Toca para marcar destino. Arrastra para explorar.</small>
+    <select id="places" aria-label="Buscar destino"></select>
+    <div><button id="minus" aria-label="Alejar">−</button><button id="locate">Centrar</button><button id="plus" aria-label="Acercar">+</button></div>
+    <output id="trip"></output>
+    <button id="clear">Quitar destino</button>
+    <button id="back">Volver al juego</button>
+    <footer>© colaboradores de OpenStreetMap</footer>
+  </aside>
+  <canvas id="bm"></canvas>
+</div>
 <div id="overlay"><div class="card">
   <h1>CALLES DE<br>OSVALDO HERRERA</h1>
   <h2>Santa Clara · Villa Clara · Cuba</h2>
@@ -176,6 +204,6 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
   <div id="installtip" hidden></div>
   <div id="loading"></div>
   <div class="credit">Mapa real del barrio generado con datos © colaboradores de OpenStreetMap (ODbL). Juego original de mundo abierto.</div>
-</div></div>
+</div></div>
 </body>
 </html>

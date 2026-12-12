@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Calles de Osvaldo Herrera</title>
+<meta name="description" content="Juego de mundo abierto en las calles reales del Reparto Osvaldo Herrera, Santa Clara, Cuba.">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Osvaldo Herrera">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--accent:#ffcc29;--pink:#ff4fa3;--green:#5be37a;--red:#ff4545;--bg:#000}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);font-family:'Roboto Condensed',Arial,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas#view{display:block;width:100vw;height:100vh}
+.hud{position:fixed;pointer-events:none;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#tr{top:14px;right:18px;text-align:right}
+#clock{font-family:Bangers;font-size:30px;letter-spacing:2px}
+#money{font-family:Bangers;font-size:34px;color:var(--green);letter-spacing:1px}
+#weapon{font-size:15px;opacity:.9;margin-top:2px}
+#stars{font-size:30px;letter-spacing:2px;color:#ffffff30;margin-top:2px;text-shadow:none}
+#stars .on{text-shadow:2px 2px 0 #000}
+#stars .on{color:var(--accent)}
+#stars.flash .on{animation:fl .5s steps(2) infinite}
+@keyframes fl{50%{color:#fff}}
+#bars{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.bar{width:120px;height:10px;border:2px solid #000;background:#3a1010}
+.bar i{display:block;height:100%;background:#e84141}
+#carbar i{background:#57a5ff}
+#mm{left:18px;bottom:18px;width:210px;height:210px;border-radius:50%;border:4px solid #111;box-shadow:0 0 0 2px #fff6;overflow:hidden;background:#557}
+#loc{right:20px;bottom:22px;text-align:right}
+#street{font-family:Bangers;font-size:30px;letter-spacing:1px;color:#fff}
+#zone{font-size:16px;color:var(--accent);text-transform:uppercase;letter-spacing:2px}
+#veh{font-size:15px;opacity:.85}
+#mission{top:16px;left:50%;transform:translateX(-50%);text-align:center;max-width:70vw;font-size:19px}
+#mtimer{font-family:Bangers;font-size:34px;color:var(--accent)}
+#big{top:38%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:Bangers;font-size:64px;letter-spacing:3px;opacity:0;transition:opacity .4s}
+#big small{display:block;font-size:26px;color:#fff;letter-spacing:1px}
+#sub{bottom:16%;left:50%;transform:translateX(-50%);text-align:center;font-size:21px;max-width:80vw;opacity:0;transition:opacity .3s;background:#0007;padding:6px 14px;border-radius:4px}
+#cross{top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#cross:before{left:10px;top:0;width:2px;height:22px}
+#cross:after{top:10px;left:0;height:2px;width:22px}
+#hint{left:18px;top:14px;font-size:14px;opacity:.85;line-height:1.5}
+#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a2a4acc,#000e);z-index:10;padding:16px}
+#overlay .card{max-width:760px;width:100%;text-align:center}
+#overlay h1{font-family:Bangers;font-size:clamp(44px,9vw,92px);margin:0;line-height:.9;letter-spacing:3px;color:var(--accent);text-shadow:4px 4px 0 #b3134f,8px 8px 0 #000}
+#overlay h2{font-family:Bangers;font-size:clamp(20px,4vw,34px);margin:10px 0 22px;letter-spacing:2px;color:var(--pink);text-shadow:2px 2px 0 #000}
+#overlay table{margin:0 auto 20px;border-collapse:collapse;font-size:16px;text-align:left}
+#overlay td{padding:3px 12px}
+#overlay td:first-child{color:var(--accent);font-weight:700;text-align:right;white-space:nowrap}
+#overlay button{font-family:Bangers;font-size:34px;letter-spacing:2px;padding:10px 40px;background:var(--accent);color:#000;border:4px solid #000;cursor:pointer;box-shadow:5px 5px 0 #b3134f}
+#overlay button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #b3134f}
+#overlay .credit{font-size:12px;opacity:.6;margin-top:18px}
+#overlay .phone{display:flex;gap:12px;align-items:center;margin:14px auto 0;max-width:460px;text-align:left;font-size:13px;line-height:1.35;background:#0007;padding:8px 10px;border-radius:8px}
+#overlay .phone .qr{width:96px;height:96px;background:#fff;flex:none;border-radius:4px}
+#overlay .phone svg{width:100%;height:100%;display:block}
+#overlay .phone code{color:var(--accent);font-size:14px}
+#loading{font-size:18px;margin-top:10px;color:#ccc}
+#bigmap{position:fixed;inset:0;background:#000d;display:none;z-index:5;align-items:center;justify-content:center}
+#bigmap canvas{max-width:96vw;max-height:94vh;border:3px solid #fff}
+/* ---------- phones (landscape only): floating joystick, thumb-arc buttons, compact HUD ---------- */
+#touch{position:fixed;inset:0;z-index:3;display:none;pointer-events:none;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+#touch.on{display:block}
+#look{position:absolute;right:0;top:0;width:58%;height:100%;pointer-events:auto;touch-action:none}
+#stickzone{position:absolute;left:0;top:30%;width:42%;height:70%;pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:calc(28px + var(--sl));bottom:calc(24px + var(--sb));width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,#ffffff14 55%,#ffffff2a 56%,#ffffff10 70%);border:2px solid #ffffff55;opacity:.45;transition:opacity .15s}
+#stick.active{opacity:1}
+#knob{position:absolute;left:35px;top:35px;width:54px;height:54px;border-radius:50%;background:#ffffffcc;box-shadow:0 2px 8px #0008}
+#tbtns{position:absolute;right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));width:250px;height:230px;pointer-events:none}
+#tbtns button,#tbar button{position:absolute;border-radius:50%;border:2px solid #ffffffaa;background:#0a0d16b8;color:#fff;font:700 12px/1 'Roboto Condensed',sans-serif;letter-spacing:.5px;touch-action:none;pointer-events:auto;padding:0;box-shadow:0 2px 6px #0007;transition:transform .08s,background .15s}
+#tbtns button{width:60px;height:60px}
+#tbtns button:active,#tbtns button.held{transform:scale(.9);background:#ffcc29;color:#000;border-color:#000}
+#tbtns .b-fire{right:4px;bottom:4px;width:86px;height:86px;font-size:15px;background:#c8102ed0;border-color:#fff}
+#tbtns .b-jump{right:104px;bottom:2px}
+#tbtns .b-run{right:96px;bottom:76px}
+#tbtns .b-car{right:16px;bottom:104px}
+#tbtns .b-gun{right:172px;bottom:16px;width:52px;height:52px;font-size:11px}
+#tbtns .b-use{right:78px;bottom:150px;width:54px;height:54px;font-size:20px;background:#1f9d55d8;display:none}
+#tbtns .b-use.show{display:block}
+#tbtns .hot{background:#ffcc29;color:#000;border-color:#000;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffcc2955}}
+#tbar{position:absolute;left:calc(10px + var(--sl));top:calc(132px + var(--st));width:44px;pointer-events:none}
+#tbar button{position:relative;display:block;width:42px;height:42px;margin-bottom:8px;font-size:11px}
+body.touch #hint{display:none}
+body.touch #tr{top:calc(6px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+body.touch #clock{font-size:20px}body.touch #money{font-size:22px}body.touch .bar{width:86px;height:8px;border-width:1px}
+body.touch #weapon{font-size:12px}body.touch #stars{font-size:17px}
+body.touch #mm{left:calc(10px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;width:114px!important;height:114px!important;border-width:3px}
+body.touch #loc{left:calc(134px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));right:auto;bottom:auto;text-align:left;max-width:28vw}
+body.touch #street{font-size:17px}body.touch #zone{font-size:10px;letter-spacing:1px}body.touch #veh{font-size:11px}
+body.touch #mission{top:calc(6px + env(safe-area-inset-top,0px));font-size:13px;max-width:36vw}body.touch #mtimer{font-size:22px}
+body.touch #sub{top:22%;bottom:auto;font-size:14px;max-width:56vw;padding:4px 10px}
+body.touch #big{font-size:40px}body.touch #big small{font-size:18px}
+/* start / pause screen on a phone: no keyboard table, compact for a landscape screen */
+#overlay .touchhelp{display:none}
+body.touch #overlay table,body.touch #overlay .deskonly{display:none}
+body.touch #overlay .touchhelp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:13px;margin:0 auto 10px;max-width:640px;opacity:.95}
+body.touch #overlay .touchhelp span b{color:var(--accent)}
+body.touch #overlay h1{font-size:min(8.5vw,13vh)}
+body.touch #overlay h2{font-size:min(4vw,6vh);margin:4px 0 10px}
+body.touch #overlay button{font-size:28px;padding:6px 34px}
+body.touch #overlay .credit{margin-top:8px;font-size:10px}
+body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 8px calc(16px + env(safe-area-inset-left,0px))}
+#overlay #install{font-size:20px;padding:6px 18px;margin-left:10px;background:#fff;box-shadow:4px 4px 0 #b3134f}
+#installtip{font-size:12px;opacity:.8;margin-top:8px}
+/* portrait on a phone: ask to rotate */
+#rotate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(ellipse at center,#1a2a4a,#05070d);color:#fff;text-align:center;padding:24px}
+#rotate b{font-family:Bangers;font-size:38px;color:var(--accent);letter-spacing:2px;text-shadow:3px 3px 0 #b3134f}
+#rotate span{font-size:15px;opacity:.85;max-width:280px}
+#rotate .ph{width:64px;height:110px;border:5px solid #fff;border-radius:14px;position:relative;animation:rot 2.4s ease-in-out infinite}
+#rotate .ph:after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#fff}
+@keyframes rot{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait){body.touch #rotate{display:flex}}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:4}
+</style>
+  <script type="module" crossorigin src="./assets/index-CSQvVaOO.js"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="hud" id="tr">
+  <div id="clock">10:00</div>
+  <div id="money">$500</div>
+  <div id="bars"><div class="bar" id="carbar" style="display:none"><i></i></div><div class="bar" id="hpbar"><i></i></div></div>
+  <div id="weapon">Puños</div>
+  <div id="stars"></div>
+</div>
+<canvas class="hud" id="mm" width="210" height="210"></canvas>
+<div class="hud" id="loc"><div id="veh"></div><div id="street"></div><div id="zone"></div></div>
+<div class="hud" id="mission"><div id="mtext"></div><div id="mtimer"></div></div>
+<div class="hud" id="big"></div>
+<div class="hud" id="sub"></div>
+<div class="hud" id="cross"></div>
+<div class="hud" id="hint">H: ayuda · M: mapa</div>
+<div id="fade"></div>
+<div id="touch">
+  <div id="look"></div>
+  <div id="stickzone"><div id="stick"><div id="knob"></div></div></div>
+  <div id="tbar"><button data-k="p" aria-label="Pausa">II</button><button data-k="m" aria-label="Mapa">MAPA</button><button id="fsbtn" aria-label="Pantalla completa">⛶</button></div>
+  <div id="tbtns">
+    <button class="b-fire" data-k="fire">GOLPE</button>
+    <button class="b-jump" data-k=" ">SALTO</button>
+    <button class="b-run" data-k="shift">CORRER</button>
+    <button class="b-car" data-k="f">CARRO</button>
+    <button class="b-gun" data-k="q">ARMA</button>
+    <button class="b-use" data-k="e" aria-label="Usar">E</button>
+  </div>
+</div>
+<div id="rotate"><div class="ph"></div><b>Gira el móvil</b><span>Calles de Osvaldo Herrera se juega en horizontal</span></div>
+<div id="bigmap"><canvas id="bm" width="1400" height="1400"></canvas></div>
+<div id="overlay"><div class="card">
+  <h1>CALLES DE<br>OSVALDO HERRERA</h1>
+  <h2>Santa Clara · Villa Clara · Cuba</h2>
+  <table>
+    <tr><td>WASD</td><td>Caminar / manejar</td></tr>
+    <tr><td>Ratón</td><td>Mirar · Clic izq: golpear / disparar · Clic der: apuntar</td></tr>
+    <tr><td>Shift</td><td>Correr</td></tr>
+    <tr><td>Espacio</td><td>Saltar / freno de mano</td></tr>
+    <tr><td>F</td><td>Robar carro / bajarse</td></tr>
+    <tr><td>Q · 1 · 2</td><td>Cambiar arma</td></tr>
+    <tr><td>G · R</td><td>Claxon · Radio</td></tr>
+    <tr><td>E</td><td>Comprar en cafeterías y bodegas (círculos verdes)</td></tr>
+    <tr><td>M · H · P</td><td>Mapa · Ayuda · Pausa</td></tr>
+    <tr><td>O · U</td><td>Calidad gráfica (Ultra / Alto / Medio) · Ver FPS</td></tr>
+  </table>
+  <div class="touchhelp"><span><b>Joystick</b> (pulgar izquierdo): moverse</span><span><b>Arrastra</b> a la derecha: mirar</span><span><b>CORRER</b> mantenido: esprintar</span><span><b>E</b> aparece junto a tiendas y tu casa</span></div>
+  <div class="deskonly">Busca los marcadores <b style="color:#ffcc29">amarillos</b> en el mapa para conseguir trabajos.</div><br class="deskonly">
+  <button id="play" disabled>CARGANDO…</button><button id="install" hidden>INSTALAR</button>
+  <div id="installtip" hidden></div>
+  <div id="loading"></div>
+  <div class="credit">Mapa real del barrio generado con datos © colaboradores de OpenStreetMap (ODbL). Juego original de mundo abierto.</div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "textures_1k": {
+    "plaster": {
+      "id": "white_plaster_rough_02",
+      "color": "assets/textures-1k/plaster/color.jpg",
+      "normal": "assets/textures-1k/plaster/normal.jpg",
+      "arm": "assets/textures-1k/plaster/arm.jpg"
+    },
+    "plaster_worn": {
+      "id": "worn_plaster_wall",
+      "color": "assets/textures-1k/plaster_worn/color.jpg",
+      "normal": "assets/textures-1k/plaster_worn/normal.jpg",
+      "arm": "assets/textures-1k/plaster_worn/arm.jpg"
+    },
+    "asphalt": {
+      "id": "asphalt_03",
+      "color": "assets/textures-1k/asphalt/color.jpg",
+      "normal": "assets/textures-1k/asphalt/normal.jpg",
+      "arm": "assets/textures-1k/asphalt/arm.jpg"
+    },
+    "sidewalk": {
+      "id": "concrete_pavement",
+      "color": "assets/textures-1k/sidewalk/color.jpg",
+      "normal": "assets/textures-1k/sidewalk/normal.jpg",
+      "arm": "assets/textures-1k/sidewalk/arm.jpg"
+    },
+    "roof_tile": {
+      "id": "clay_roof_tiles_02",
+      "color": "assets/textures-1k/roof_tile/color.jpg",
+      "normal": "assets/textures-1k/roof_tile/normal.jpg",
+      "arm": "assets/textures-1k/roof_tile/arm.jpg"
+    },
+    "roof_flat": {
+      "id": "dirty_concrete",
+      "color": "assets/textures-1k/roof_flat/color.jpg",
+      "normal": "assets/textures-1k/roof_flat/normal.jpg",
+      "arm": "assets/textures-1k/roof_flat/arm.jpg"
+    },
+    "panel": {
+      "id": "precast_concrete_wall",
+      "color": "assets/textures-1k/panel/color.jpg",
+      "normal": "assets/textures-1k/panel/normal.jpg",
+      "arm": "assets/textures-1k/panel/arm.jpg"
+    },
+    "metal": {
+      "id": "rusty_corrugated_iron",
+      "color": "assets/textures-1k/metal/color.jpg",
+      "normal": "assets/textures-1k/metal/normal.jpg",
+      "arm": "assets/textures-1k/metal/arm.jpg"
+    },
+    "wood": {
+      "id": "wood_peeling_paint_weathered",
+      "color": "assets/textures-1k/wood/color.jpg",
+      "normal": "assets/textures-1k/wood/normal.jpg",
+      "arm": "assets/textures-1k/wood/arm.jpg"
+    },
+    "grass": {
+      "id": "sparse_grass",
+      "color": "assets/textures-1k/grass/color.jpg",
+      "normal": "assets/textures-1k/grass/normal.jpg",
+      "arm": "assets/textures-1k/grass/arm.jpg"
+    },
+    "soil": {
+      "id": "red_laterite_soil_stones",
+      "color": "assets/textures-1k/soil/color.jpg",
+      "normal": "assets/textures-1k/soil/normal.jpg",
+      "arm": "assets/textures-1k/soil/arm.jpg"
+    },
+    "bark": {
+      "id": "bark_brown_02",
+      "color": "assets/textures-1k/bark/color.jpg",
+      "normal": "assets/textures-1k/bark/normal.jpg",
+      "arm": "assets/textures-1k/bark/arm.jpg"
+    },
+    "palm_bark": {
+      "id": "palm_tree_bark",
+      "color": "assets/textures-1k/palm_bark/color.jpg",
+      "normal": "assets/textures-1k/palm_bark/normal.jpg",
+      "arm": "assets/textures-1k/palm_bark/arm.jpg"
+    }
+  },
+  "hdri_1k": {
+    "day": {
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "file": "assets/hdri-1k/day.hdr"
+    },
+    "noon": {
+      "id": "qwantani_noon_puresky",
+      "file": "assets/hdri-1k/noon.hdr"
+    },
+    "sunset": {
+      "id": "qwantani_sunset_puresky",
+      "file": "assets/hdri-1k/sunset.hdr"
+    },
+    "dawn": {
+      "id": "qwantani_dawn_puresky",
+      "file": "assets/hdri-1k/dawn.hdr"
+    },
+    "night": {
+      "id": "qwantani_night_puresky",
+      "file": "assets/hdri-1k/night.hdr"
+    },
+    "overcast": {
+      "id": "kloofendal_overcast_puresky",
+      "file": "assets/hdri-1k/overcast.hdr"
+    }
+  }
+}

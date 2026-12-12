@@ -1,0 +1,33 @@
+#mobileOS{position:fixed;inset:0;z-index:24;display:grid;place-items:center;background:#03151ec2;color:#fff;font:16px/1.35 'Roboto Condensed',Arial,sans-serif}
+#mobileOS[hidden]{display:none}
+#mobileOS .device{width:min(590px,94vw);height:min(510px,92dvh);display:flex;flex-direction:column;background:#102633;border:1px solid #45626d;border-radius:22px;box-shadow:0 20px 70px #0007;overflow:hidden}
+#mobileOS header,#mobileOS footer,#mobileOS nav{display:flex;align-items:center;padding:12px 20px;gap:8px}
+#mobileOS header{background:#0b1c28;justify-content:space-between}
+#mobileOS header b{font:25px Bangers,Arial;color:#ffd256;letter-spacing:1px}
+#wallet{font-weight:bold;font-variant-numeric:tabular-nums;color:#78f3ce}
+#mobileOS nav{padding-bottom:0}
+#mobileOS button{font:700 16px 'Roboto Condensed',Arial;text-align:left;color:#fff;border:1px solid #46616e;border-radius:11px;padding:12px 14px;background:#1e3a49;cursor:pointer;touch-action:manipulation}
+#mobileOS article button{flex-shrink:0}#mobileOS button:hover,#mobileOS button:focus-visible{background:#365668;border-color:#76ffda}
+#mobileOS button.current,#mobileOS button.primary{background:#66f3cf;color:#102634;border-color:#66f3cf}
+#mobileOS nav button{flex:1;text-align:center;padding:10px 3px}
+#mobileOS article{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+#mobileOS h2{margin:0 0 4px;font-size:23px}
+#mobileOS p{margin:0;color:#d2e3e7}
+#mobileOS button small{display:block;color:#b9d1da;font-size:14px;font-weight:400;margin-top:6px}
+#mobileOS footer{color:#86e9df;font-size:14px;min-height:20px;background:#0a1e2a}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+#mobileOS .cards button{font-size:21px;border-top:3px solid #ffd256;background:linear-gradient(120deg,#284e5d,#193543)}
+#mobileOS .cards button:hover{border-color:#67f4d0}
+.swatches{display:flex;gap:6px}.swatches button{flex:1;height:42px}.swatches button:disabled{outline:2px solid white}
+.indoors #mobileOS{background:transparent;justify-items:end;pointer-events:none}
+.indoors #mobileOS .device{pointer-events:auto;border-radius:0;height:100%;width:min(315px,40vw)}
+.indoors #mobileOS nav,.indoors #mobileOS header b,.indoors .hud,.indoors #touch.on{display:none}
+.indoors #view{touch-action:none;cursor:crosshair}
+@media(max-height:500px),(max-width:640px){
+ #mobileOS header,#mobileOS footer,#mobileOS nav,#mobileOS article{padding:7px 12px;gap:6px}
+ #mobileOS button,#mobileOS nav button{padding:8px 6px;font-size:14px}
+ #mobileOS .cards button{font-size:17px}
+ #mobileOS .device{height:96dvh}#mobileOS h2{font-size:19px}
+ #mobileOS header b{font-size:19px}
+ #mobileOS button small{margin-top:3px;font-size:13px}
+}

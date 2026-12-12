@@ -135,8 +135,9 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
 @keyframes rot{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (orientation:portrait){body.touch #rotate{display:flex}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:4}
+#tbar{display:grid;grid-template-columns:repeat(2,42px);gap:4px;width:88px}#tbar button{margin:0}body.touch #guide{left:108px}
 </style>
-  <script type="module" crossorigin src="./index-BJWsBrus.js"></script>
+  <script type="module" crossorigin src="./index-qQvic599.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -153,12 +154,12 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
 <div class="hud" id="big"></div>
 <div class="hud" id="sub"></div>
 <div class="hud" id="cross"></div>
-<div class="hud" id="hint">H · Ayuda &nbsp; M · Mapa y GPS</div>
+<div class="hud" id="hint">T · Teléfono &nbsp; V · Cámara &nbsp; M · GPS &nbsp; H · Ayuda</div>
 <div id="fade"></div>
 <div id="touch">
   <div id="look"></div>
   <div id="stickzone"><div id="stick"><div id="knob"></div></div></div>
-  <div id="tbar"><button data-k="p" aria-label="Pausa">II</button><button data-k="m" aria-label="Mapa">MAPA</button><button id="fsbtn" aria-label="Pantalla completa">⛶</button></div>
+  <div id="tbar"><button data-k="p" aria-label="Pausa">II</button><button data-k="m" aria-label="Mapa">MAPA</button><button data-k="t" aria-label="Teléfono">TEL</button><button data-k="v" aria-label="Cámara">CAM</button><button id="fsbtn" aria-label="Pantalla completa">⛶</button></div>
   <div id="tbtns">
     <button class="b-fire" data-k="fire">GOLPE</button>
     <button class="b-jump" data-k=" ">SALTO</button>
@@ -194,12 +195,12 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
     <tr><td>F</td><td>Robar carro / bajarse</td></tr>
     <tr><td>Q · 1 · 2</td><td>Cambiar arma</td></tr>
     <tr><td>G · R</td><td>Claxon · Radio</td></tr>
-    <tr><td>E</td><td>Comprar en cafeterías y bodegas (círculos verdes)</td></tr>
+    <tr><td>E</td><td>Entrar en casas, comercios y talleres</td></tr>
     <tr><td>M · H · P</td><td>Mapa · Ayuda · Pausa</td></tr>
     <tr><td>O · U</td><td>Calidad gráfica (Ultra / Alto / Medio) · Ver FPS</td></tr>
   </table>
   <div class="touchhelp"><span><b>Joystick</b> (pulgar izquierdo): moverse</span><span><b>Arrastra</b> a la derecha: mirar</span><span><b>CORRER</b> mantenido: esprintar</span><span><b>E</b> aparece junto a tiendas y tu casa</span></div>
-  <div class="deskonly">Busca los marcadores <b style="color:#ffcc29">amarillos</b> en el mapa para conseguir trabajos.</div><br class="deskonly">
+  <div class="deskonly"><b>T</b> Teléfono y trabajos &nbsp; <b>V</b> Cambiar cámara &nbsp; <b>M</b> GPS</div><br class="deskonly">
   <button id="play" disabled>CARGANDO…</button><button id="install" hidden>INSTALAR</button>
   <div id="installtip" hidden></div>
   <div id="loading"></div>

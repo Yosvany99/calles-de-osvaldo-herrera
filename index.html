@@ -44,10 +44,13 @@ canvas#view{display:block;width:100vw;height:100vh}
 #big{top:38%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:Bangers;font-size:64px;letter-spacing:3px;opacity:0;transition:opacity .4s}
 #big small{display:block;font-size:26px;color:#fff;letter-spacing:1px}
 #sub{bottom:16%;left:50%;transform:translateX(-50%);text-align:center;font-size:21px;max-width:80vw;opacity:0;transition:opacity .3s;background:#0007;padding:6px 14px;border-radius:4px}
-#cross{top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:none}
-#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}
-#cross:before{left:10px;top:0;width:2px;height:22px}
-#cross:after{top:10px;left:0;height:2px;width:22px}
+#cross{top:50%;left:50%;width:4px;height:4px;margin:-2px;display:none;background:white;border-radius:50%;box-shadow:0 0 0 1px #000b;z-index:3}
+#cross:before,#cross:after{content:"";position:absolute;background:white;filter:drop-shadow(0 1px 1px black);opacity:0;transition:opacity .12s}
+#cross:before{left:1px;top:-11px;width:2px;height:6px;box-shadow:0 20px white}
+#cross:after{top:1px;left:-11px;height:2px;width:6px;box-shadow:20px 0 white}
+#cross.focus:before,#cross.focus:after{opacity:1}
+#tbtns .b-focus{right:172px;bottom:82px;width:52px;height:52px;font-size:11px}
+#tbtns .b-focus.active{background:#087e76;border-color:white}
 #hint{left:18px;top:14px;font-size:14px;opacity:.85;line-height:1.5}
 #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a2a4acc,#000e);z-index:10;padding:16px}
 #overlay .card{max-width:760px;width:100%;text-align:center}
@@ -102,8 +105,8 @@ body.touch #speed{font-size:16px}
 #tbtns .b-use.show{display:block}
 #tbtns .hot{background:#ffcc29;color:#000;border-color:#000;animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #ffcc2955}}
-#tbar{position:absolute;left:calc(10px + var(--sl));top:calc(132px + var(--st));width:44px;pointer-events:none}
-#tbar button{position:relative;display:block;width:42px;height:42px;margin-bottom:8px;font-size:11px}
+#tbar{position:absolute;display:flex;gap:6px;left:50%;transform:translateX(-50%);top:calc(6px + var(--st));pointer-events:none}
+#tbar button{position:relative;display:block;width:42px;height:42px;margin:0;font-size:11px}
 body.touch #hint{display:none}
 body.touch #tr{top:calc(6px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
 body.touch #clock{font-size:20px}body.touch #money{font-size:22px}body.touch .bar{width:86px;height:8px;border-width:1px}
@@ -135,9 +138,13 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
 @keyframes rot{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (orientation:portrait){body.touch #rotate{display:flex}}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:4}
-#tbar{display:grid;grid-template-columns:repeat(2,42px);gap:4px;width:88px}#tbar button{margin:0}body.touch #guide{left:108px}
+body.touch #guide{left:calc(12px + env(safe-area-inset-left));top:calc(132px + env(safe-area-inset-top))}
+body.touch #loc{top:calc(54px + env(safe-area-inset-top));max-width:23vw}
+body.touch #mission{top:calc(54px + env(safe-area-inset-top));max-width:30vw}
+@media(max-width:850px){body.touch #loc{top:calc(10px + env(safe-area-inset-top));max-width:calc(50vw - 260px - env(safe-area-inset-left));overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:700px){body.touch #loc{display:none}body.touch #guide{max-width:145px}#tbtns{transform-origin:bottom right;transform:scale(.88)}}
 </style>
-  <script type="module" crossorigin src="./index-Bvf_F2oB.js"></script>
+  <script type="module" crossorigin src="./index-DZ1k6m3l.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -165,6 +172,7 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
     <button class="b-jump" data-k=" ">SALTO</button>
     <button class="b-run" data-k="shift">CORRER</button>
     <button class="b-car" data-k="f">CARRO</button>
+    <button class="b-focus" data-k="c">MIRA</button>
     <button class="b-gun" data-k="q">ARMA</button>
     <button class="b-use" data-k="e" aria-label="Usar">E</button>
   </div>
@@ -200,7 +208,7 @@ body.touch #overlay{padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px +
     <tr><td>O · U</td><td>Calidad gráfica (Ultra / Alto / Medio) · Ver FPS</td></tr>
   </table>
   <div class="touchhelp"><span><b>Joystick</b> (pulgar izquierdo): moverse</span><span><b>Arrastra</b> a la derecha: mirar</span><span><b>CORRER</b> mantenido: esprintar</span><span><b>E</b> aparece junto a tiendas y tu casa</span></div>
-  <div class="deskonly"><b>T</b> Teléfono y trabajos &nbsp; <b>V</b> Cambiar cámara &nbsp; <b>M</b> GPS</div><br class="deskonly">
+  <div class="deskonly"><b>C</b> Mira &nbsp; <b>T</b> Teléfono y trabajos &nbsp; <b>V</b> Cambiar cámara &nbsp; <b>M</b> GPS</div><br class="deskonly">
   <button id="play" disabled>CARGANDO…</button><button id="install" hidden>INSTALAR</button>
   <div id="installtip" hidden></div>
   <div id="loading"></div>
